@@ -460,7 +460,7 @@
     }
 
     .compare-card {
-      padding: 26px;
+      padding: 18px;
     }
 
     .compare-before {
@@ -478,12 +478,12 @@
 
     .compare-tag {
       display: inline-block;
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.6px;
-      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
     }
 
     .tag-before {
@@ -499,42 +499,8 @@
     }
 
     .compare-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 14px;
-    }
-
-    .compare-list {
-      list-style: none;
-      display: grid;
-      gap: 11px;
-    }
-
-    .compare-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .compare-list li strong {
-      color: var(--text);
-    }
-
-    .icon-bad {
-      color: #fb7185;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .icon-good {
-      color: var(--emerald);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .compare-cta {
-      text-align: center;
+      font-size: 1.05rem;
+      margin-bottom: 0;
     }
 
     /* Live Race Interactive Controls */
@@ -543,16 +509,16 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .race-btn {
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.05);
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -586,58 +552,39 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .race-speed {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
     .race-sub {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 12px;
-      min-height: 20px;
+      margin-bottom: 8px;
+      min-height: 18px;
     }
 
     .race-spark {
       width: 100%;
-      height: 62px;
+      height: 44px;
       display: block;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .race-stats {
       display: flex;
       justify-content: space-between;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
-      margin-bottom: 14px;
     }
 
     .chunk-fill.retry {
       background: linear-gradient(90deg, #f59e0b, #fde047);
-    }
-
-    .race-banner {
-      padding: 13px 18px;
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.88rem;
-    }
-
-    .race-disclaimer {
-      text-align: center;
-      color: var(--dim);
-      font-size: 0.8rem;
-      margin-bottom: 20px;
     }
 
     footer {
@@ -761,49 +708,44 @@
         </div>
       </section>
 
-      <section id="compare">
-        <h2 class="section-title">Live Before vs. After <span class="gradient-text">Velocity</span></h2>
-        <p class="section-sub">Watch how parallel HTTP Range splitting and chunk auto-retry compare against a standard single-connection browser.</p>
+      <section id="compare" style="padding: 24px 0;">
+        <h2 class="section-title">Before vs. After <span class="gradient-text">Velocity</span></h2>
+        <p class="section-sub" style="margin-bottom: 16px;">1 connection vs. up to 16 parallel connections.</p>
 
         <div class="race-controls">
-          <button class="race-btn active" data-mb="500">500 MB Video</button>
-          <button class="race-btn" data-mb="1200">1.2 GB ISO</button>
-          <button class="race-btn" data-mb="250">250 MB ZIP</button>
-          <button class="race-btn warn" id="dropBtn">⚡ Simulate Network Drop</button>
-          <button class="race-btn restart" id="restartRaceBtn">↻ Restart Race</button>
+          <button class="race-btn active" data-mb="500">500 MB</button>
+          <button class="race-btn" data-mb="1200">1.2 GB</button>
+          <button class="race-btn" data-mb="250">250 MB</button>
+          <button class="race-btn warn" id="dropBtn">⚡ Network Drop</button>
+          <button class="race-btn restart" id="restartRaceBtn">↻ Replay</button>
         </div>
 
-        <div class="compare-grid">
+        <div class="compare-grid" style="margin-bottom: 0;">
           <div class="crystal-card compare-card compare-before">
-            <span class="compare-tag tag-before">BEFORE • STOCK BROWSER (1 CONNECTION)</span>
+            <span class="compare-tag tag-before">BEFORE • 1 CONNECTION</span>
             <div class="race-top">
-              <h3 id="bFile" style="margin-bottom:0;">video_1080p.mp4</h3>
+              <h3 id="bFile">video_1080p.mp4</h3>
               <span class="race-speed" id="bSpeed" style="color:#fb7185;">0.0 MB/s</span>
             </div>
-            <div class="race-sub" id="bStatus">1 connection • Downloading sequentially...</div>
-            <svg class="race-spark" viewBox="0 0 300 60" preserveAspectRatio="none">
+            <div class="race-sub" id="bStatus">Single throttled stream</div>
+            <svg class="race-spark" viewBox="0 0 300 44" preserveAspectRatio="none">
               <path id="bLine" d="" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
-            <div class="single-bar-track"><div class="single-bar-fill" id="bFill" style="background: linear-gradient(90deg, #e11d48, #fb7185);"></div></div>
+            <div class="single-bar-track" style="margin-bottom: 8px;"><div class="single-bar-fill" id="bFill" style="background: linear-gradient(90deg, #e11d48, #fb7185);"></div></div>
             <div class="race-stats">
               <span id="bProg">0 / 500 MB (0%)</span>
               <span id="bEta">ETA --</span>
             </div>
-            <ul class="compare-list">
-              <li><span class="icon-bad">✕</span><span><strong>Single stream</strong> — capped by per-connection server/TCP limits.</span></li>
-              <li><span class="icon-bad">✕</span><span><strong>Fragile on drops</strong> — network switches can stall or fail the transfer.</span></li>
-              <li><span class="icon-bad">✕</span><span><strong>No media sniffer</strong> — direct streams stay buried on pages.</span></li>
-            </ul>
           </div>
 
           <div class="crystal-card compare-card compare-after glow-active">
-            <span class="compare-tag tag-after">AFTER • VELOCITY (UP TO 16 THREADS)</span>
+            <span class="compare-tag tag-after">AFTER • 16 PARALLEL THREADS</span>
             <div class="race-top">
-              <h3 id="vFile" style="margin-bottom:0;">video_1080p.mp4</h3>
+              <h3 id="vFile">video_1080p.mp4</h3>
               <span class="race-speed" id="vSpeed" style="color:var(--cyan);">0.0 MB/s</span>
             </div>
-            <div class="race-sub" id="vStatus">16 parallel HTTP Range threads active</div>
-            <svg class="race-spark" viewBox="0 0 300 60" preserveAspectRatio="none">
+            <div class="race-sub" id="vStatus">16 parallel Range chunks + auto-retry</div>
+            <svg class="race-spark" viewBox="0 0 300 44" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="vf" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.32"/>
@@ -813,32 +755,12 @@
               <path id="vArea" d="" fill="url(#vf)"/>
               <path id="vLine" d="" fill="none" stroke="#00f0ff" stroke-width="2.8" stroke-linecap="round"/>
             </svg>
-            <div class="chunk-grid" id="raceChunks"></div>
+            <div class="chunk-grid" id="raceChunks" style="margin-bottom: 8px;"></div>
             <div class="race-stats">
               <span id="vProg">0 / 500 MB (0%)</span>
               <span id="vEta">ETA --</span>
             </div>
-            <ul class="compare-list">
-              <li><span class="icon-good">✓</span><span><strong>Parallel byte-ranges</strong> — pulls chunks concurrently (falls back cleanly if server lacks Range support).</span></li>
-              <li><span class="icon-good">✓</span><span><strong>Pause, resume &amp; auto-retry</strong> — exact chunk offsets saved locally in Room.</span></li>
-              <li><span class="icon-good">✓</span><span><strong>Media Sniffer + Chrome Share</strong> — catch page streams or share links from Chrome.</span></li>
-            </ul>
           </div>
-        </div>
-
-        <div class="crystal-card race-banner">
-          <span>Status: <strong id="raceBannerText" style="color: var(--cyan);">Simulation running...</strong></span>
-          <span id="raceElapsed" style="color: var(--muted);">0.0s simulated</span>
-        </div>
-
-        <p class="race-disclaimer">
-          * Illustrative simulation (~3.2 MB/s throttled single stream vs. ~14.5 MB/s multi-connection aggregate). Real-world speedup depends on your Wi-Fi/5G bandwidth and whether the host server supports HTTP <code>Accept-Ranges</code>.
-        </p>
-
-        <div class="compare-cta">
-          <a class="btn-primary" href="https://github.com/notrizvizzz/Velocity/releases/download/Velocity-v1.0.0.apk/Velocity-v1.0.0.apk">
-            ⚡ Upgrade Now — Download Velocity APK (v1.0.0)
-          </a>
         </div>
       </section>
 
@@ -1033,18 +955,18 @@
       if (raceVDoneTime && raceBFailed) return;
       raceDropTicks = 12;
       raceBFailed = true;
-      document.getElementById("bStatus").textContent = "Connection dropped! Download failed at " + Math.round((raceBMB / raceTotalMB) * 100) + "%";
+      document.getElementById("bStatus").textContent = "Dropped — failed at " + Math.round((raceBMB / raceTotalMB) * 100) + "%";
       document.getElementById("bSpeed").textContent = "0.0 MB/s";
     });
 
     document.getElementById("restartRaceBtn").addEventListener("click", startRace);
 
     function raceSparkPath(samples, maxVal) {
-      const w = 300, h = 60;
+      const w = 300, h = 44;
       const step = w / (samples.length - 1);
       const pts = samples.map((v, i) => ({
         x: i * step,
-        y: h - (Math.min(v, maxVal) / maxVal) * (h * 0.84) - 4
+        y: h - (Math.min(v, maxVal) / maxVal) * (h * 0.82) - 3
       }));
       let d = `M ${pts[0].x} ${pts[0].y}`;
       for (let i = 0; i < pts.length - 1; i++) {
@@ -1068,9 +990,8 @@
       const fname = raceFileNames[raceTotalMB] || "download.bin";
       document.getElementById("bFile").textContent = fname;
       document.getElementById("vFile").textContent = fname;
-      document.getElementById("bStatus").textContent = "1 connection • Throttled sequential stream...";
-      document.getElementById("vStatus").textContent = "16 parallel HTTP Range connections active";
-      document.getElementById("raceBannerText").textContent = "Downloading in parallel — watch both progress bars...";
+      document.getElementById("bStatus").textContent = "1 throttled connection";
+      document.getElementById("vStatus").textContent = "16 parallel Range chunks";
       raceBars.forEach(b => { b.style.width = "0%"; b.className = "chunk-fill"; });
 
       const perChunkTarget = raceTotalMB / 16;
@@ -1078,11 +999,10 @@
 
       raceTimer = setInterval(() => {
         raceElapsed += 0.25;
-        document.getElementById("raceElapsed").textContent = raceElapsed.toFixed(1) + "s simulated";
 
         let bSpd = 0;
         if (!raceBFailed && raceBMB < raceTotalMB) {
-          bSpd = 2.8 + Math.random() * 1.1; // ~3.3 MB/s throttled single stream
+          bSpd = 2.8 + Math.random() * 1.1;
           raceBMB = Math.min(raceTotalMB, raceBMB + bSpd * simScale);
         }
         const bPct = Math.round((raceBMB / raceTotalMB) * 100);
@@ -1109,12 +1029,12 @@
 
         if (raceDropTicks > 0) {
           raceDropTicks--;
-          document.getElementById("vStatus").textContent = "Network blip — Auto-retrying chunks from saved byte offsets...";
+          document.getElementById("vStatus").textContent = "Blip — Auto-retrying saved offsets...";
           raceBars.forEach((b, idx) => {
             if (raceChunkMB[idx] < perChunkTarget) b.classList.add("retry");
           });
         } else if (!raceVDoneTime) {
-          document.getElementById("vStatus").textContent = "16 parallel HTTP Range connections active";
+          document.getElementById("vStatus").textContent = "16 parallel Range chunks";
           raceBars.forEach(b => b.classList.remove("retry"));
         }
 
@@ -1122,7 +1042,7 @@
           if (raceChunkMB[i] < perChunkTarget) {
             allDone = false;
             if (raceDropTicks === 0) {
-              const tSpd = 0.72 + Math.random() * 0.42; // ~14.8 MB/s realistic aggregate
+              const tSpd = 0.72 + Math.random() * 0.42;
               vSpd += tSpd;
               raceChunkMB[i] = Math.min(perChunkTarget, raceChunkMB[i] + tSpd * simScale);
             }
@@ -1139,11 +1059,8 @@
         if (allDone && !raceVDoneTime) {
           raceVDoneTime = raceElapsed;
           document.getElementById("vSpeed").textContent = "Complete!";
-          document.getElementById("vEta").textContent = `Finished in ${raceVDoneTime.toFixed(1)}s`;
-          document.getElementById("vStatus").textContent = `Saved to Downloads/Velocity • ${raceBFailed ? "Recovered from drop" : "All chunks finalized"}`;
-          document.getElementById("raceBannerText").textContent = raceBFailed
-            ? `Velocity resumed & finished in ${raceVDoneTime.toFixed(1)}s while Stock Browser failed!`
-            : `Velocity finished ${raceTotalMB} MB in ${raceVDoneTime.toFixed(1)}s (Stock Browser at ${bPct}%)!`;
+          document.getElementById("vEta").textContent = `${raceVDoneTime.toFixed(1)}s`;
+          document.getElementById("vStatus").textContent = raceBFailed ? "Recovered from drop & saved" : "All 16 chunks saved";
         } else if (!allDone) {
           document.getElementById("vSpeed").textContent = raceDropTicks > 0 ? "Retrying..." : vSpd.toFixed(1) + " MB/s";
           document.getElementById("vEta").textContent = raceDropTicks > 0 ? "Resuming" : "ETA " + Math.max(1, Math.ceil((raceTotalMB - vTotalDone) / Math.max(vSpd, 1))) + "s";
