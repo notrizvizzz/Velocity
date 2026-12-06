@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer soft crystal halo -->
+    <path
+        android:fillColor="#00F0FF"
+        android:fillAlpha="0.16"
+        android:pathData="M24,28 L54,84 L84,28 L69,28 L54,57 L39,28 Z" />
+    <!-- Left cyan prism facet -->
+    <path
+        android:fillColor="#00F0FF"
+        android:pathData="M28,31 L43,31 L54,58 L54,78 Z" />
+    <!-- Right violet prism facet -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:pathData="M80,31 L65,31 L54,58 L54,78 Z" />
+    <!-- Inner white-ice crystal specular core -->
+    <path
+        android:fillColor="#E0F7FF"
+        android:fillAlpha="0.85"
+        android:pathData="M37,31 L43,31 L54,58 L65,31 L71,31 L54,71 Z" />
+    <!-- Speed bolt accent -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.9"
+        android:pathData="M54,24 L60,34 L55,34 L58,44 L49,33 L54,33 Z" />
+</vector>

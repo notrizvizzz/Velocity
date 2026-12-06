@@ -1,0 +1,4 @@
+# Velocity ProGuard Rules
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
