@@ -258,51 +258,318 @@
       color: var(--dim);
     }
 
-    /* Live Crystal Demo Widget */
-    .demo-panel {
-      padding: 22px;
+    /* Interactive Crystal Android Phone Frame */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
     }
 
-    .demo-header {
+    .phone-frame {
+      width: 100%;
+      max-width: 332px;
+      border-radius: 38px;
+      padding: 10px;
+      background: linear-gradient(155deg, rgba(0, 240, 255, 0.35), rgba(255, 255, 255, 0.08) 45%, rgba(139, 92, 246, 0.35));
+      box-shadow:
+        0 0 48px rgba(0, 240, 255, 0.16),
+        0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .phone-screen {
+      position: relative;
+      height: 510px;
+      border-radius: 30px;
+      background: radial-gradient(circle at 20% 10%, rgba(0, 240, 255, 0.14), transparent 50%),
+                  radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.16), transparent 55%),
+                  linear-gradient(180deg, #040711, #0a1022);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 12px 68px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .phone-status {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 0 6px 8px;
     }
 
-    .demo-title {
-      font-size: 0.9rem;
+    .phone-camera {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #02040a;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .phone-tab-view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      gap: 9px;
+      overflow: hidden;
+    }
+
+    .phone-tab-view.active {
+      display: flex;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 2px 4px;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .badge-16x {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .add-chip {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--abyss-top);
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      padding: 4px 9px;
+      border-radius: 9px;
+    }
+
+    .mini-glass {
+      border-radius: 16px;
+      padding: 10px 11px;
+      background: linear-gradient(180deg, rgba(20, 31, 58, 0.88), rgba(11, 18, 36, 0.8));
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .mini-glass.active-glow {
+      border-color: rgba(0, 240, 255, 0.55);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 5px;
+      overflow: hidden;
+    }
+
+    .cat-chip {
+      font-size: 0.66rem;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--muted);
     }
 
-    .demo-speed {
-      font-size: 1.45rem;
-      font-weight: 800;
+    .cat-chip.on {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: rgba(0, 240, 255, 0.5);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .dl-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .dl-meta {
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .mini-chunks {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 2px;
+      margin-bottom: 5px;
+    }
+
+    .mini-seg {
+      height: 6px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .mini-seg > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+    }
+
+    .mini-seg.done > i {
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+    }
+
+    /* Browser Tab Inside Phone */
+    .omnibox {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 14px;
+      background: rgba(14, 22, 42, 0.92);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      font-size: 0.72rem;
+    }
+
+    .shield-pill {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.16);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .web-mock {
+      flex: 1;
+      border-radius: 14px;
+      background: rgba(8, 13, 27, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-thumb {
+      height: 112px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(0, 240, 255, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--text);
     }
 
-    .demo-pill {
-      padding: 5px 10px;
-      border-radius: 10px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--cyan);
-      background: rgba(0, 240, 255, 0.12);
-      border: 1px solid rgba(0, 240, 255, 0.35);
+    .sniffer-fab {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      color: var(--abyss-top);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.45);
+      animation: pulseFab 1.6s ease-in-out infinite alternate;
     }
 
-    .sparkline-box {
-      width: 100%;
-      height: 78px;
-      margin: 10px 0 18px;
+    @keyframes pulseFab {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
     }
 
-    .compare-label {
+    .sniffer-drawer {
+      display: none;
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(11, 18, 36, 0.96);
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      z-index: 3;
+    }
+
+    .sniffer-drawer.open {
+      display: block;
+    }
+
+    /* Settings Tab Inside Phone */
+    .setting-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.82rem;
+      align-items: center;
+      font-size: 0.74rem;
+      padding: 5px 0;
+    }
+
+    .toggle-pill {
+      width: 30px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--cyan);
+      position: relative;
+    }
+
+    .toggle-pill::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--abyss-top);
+      top: 2px;
+      right: 2px;
+    }
+
+    /* Floating Bottom Phone Nav */
+    .phone-nav {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 5px;
+      border-radius: 22px;
+      background: rgba(20, 31, 58, 0.92);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .pnav-btn {
+      border: none;
+      background: transparent;
       color: var(--muted);
-      margin-bottom: 6px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 7px 4px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pnav-btn.active {
+      color: var(--cyan);
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.18), rgba(139, 92, 246, 0.18));
+      border: 1px solid rgba(0, 240, 255, 0.45);
     }
 
     .single-bar-track {
@@ -344,23 +611,6 @@
 
     .chunk-fill.done {
       background: linear-gradient(90deg, var(--emerald), var(--cyan));
-    }
-
-    .demo-btn {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(0, 240, 255, 0.4);
-      background: rgba(0, 240, 255, 0.12);
-      color: var(--cyan);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .demo-btn:hover {
-      background: rgba(0, 240, 255, 0.22);
     }
 
     /* Features */
@@ -665,46 +915,128 @@
           <p class="meta-note">Android 8.0+ (API 26+) • 21.6 MB • Built transparently via GitHub Actions</p>
         </div>
 
-        <div class="crystal-card glow-active demo-panel">
-          <div class="demo-header">
-            <div>
-              <div class="demo-title">Illustrative Engine Preview</div>
-              <div class="demo-speed" id="demoSpeed">15.6 MB/s</div>
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-status">
+                <span>1:18</span>
+                <span class="phone-camera"></span>
+                <span>5G • 94%</span>
+              </div>
+
+              <!-- TAB 1: DOWNLOADS -->
+              <div class="phone-tab-view active" id="ptab-downloads">
+                <div class="app-header">
+                  <div class="app-brand">VELOCITY <span class="badge-16x">16X</span></div>
+                  <span class="add-chip">+ Add Link</span>
+                </div>
+
+                <div class="mini-glass active-glow">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <span style="font-size:0.68rem;color:var(--muted);">1 Active Stream</span>
+                    <span style="font-size:0.64rem;color:var(--cyan);font-weight:700;">16 THREADS</span>
+                  </div>
+                  <div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">14.8 MB/s</div>
+                  <svg viewBox="0 0 260 36" style="width:100%;height:34px;display:block;">
+                    <path d="M0 30 C40 24, 70 12, 110 18 C150 22, 190 8, 260 10 L260 36 L0 36 Z" fill="rgba(0,240,255,0.22)"/>
+                    <path d="M0 30 C40 24, 70 12, 110 18 C150 22, 190 8, 260 10" fill="none" stroke="#00F0FF" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <div class="chip-row">
+                  <span class="cat-chip on">All</span>
+                  <span class="cat-chip">Video</span>
+                  <span class="cat-chip">APKs</span>
+                  <span class="cat-chip">Docs</span>
+                  <span class="cat-chip">Scheduled</span>
+                </div>
+
+                <div class="mini-glass active-glow">
+                  <div class="dl-name">ubuntu_24.04_arm64.iso</div>
+                  <div class="dl-meta">842 MB / 1.2 GB • 14.8 MB/s • ETA 24s</div>
+                  <div class="mini-chunks" id="phoneChunks"></div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.64rem;color:var(--cyan);">
+                    <span>70% • 16 crystal threads</span>
+                    <span>Pause</span>
+                  </div>
+                </div>
+
+                <div class="mini-glass">
+                  <div class="dl-name">nature_4k_sample.mp4</div>
+                  <div class="dl-meta">312 MB • Completed • Downloads/Velocity</div>
+                  <div class="mini-chunks" id="phoneChunksDone"></div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.64rem;color:var(--emerald);">
+                    <span>100% • Ready</span>
+                    <span>Open</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: BROWSER -->
+              <div class="phone-tab-view" id="ptab-browser">
+                <div class="omnibox">
+                  <span style="color:var(--cyan);">🔍 google.com/search?q=4k+video</span>
+                  <span class="shield-pill">🛡 12</span>
+                </div>
+                <div class="web-mock">
+                  <div style="font-size:0.74rem;color:var(--muted);">Google Search • Desktop &amp; Incognito Ready</div>
+                  <div class="video-thumb">▶ HD Video Stream Detected</div>
+                  <div style="font-size:0.7rem;color:var(--muted);line-height:1.4;">
+                    Velocity's Media Sniffer automatically captures playable MP4, MKV, MP3 &amp; M3U8 links with page cookies.
+                  </div>
+                  <button class="sniffer-fab" id="openSnifferBtn">🎬 2 Media Ready</button>
+
+                  <div class="sniffer-drawer" id="snifferDrawer">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                      <strong style="font-size:0.74rem;color:var(--cyan);">⚡ Detected Media (2)</strong>
+                      <span id="closeSnifferBtn" style="font-size:0.72rem;color:var(--muted);cursor:pointer;">✕</span>
+                    </div>
+                    <div class="mini-glass" style="padding:7px 9px;margin-bottom:5px;">
+                      <div style="font-size:0.7rem;font-weight:700;">stream_1080p.mp4</div>
+                      <div style="font-size:0.62rem;color:var(--cyan);">video/mp4 • Tap to boost (16 threads)</div>
+                    </div>
+                    <div class="mini-glass" style="padding:7px 9px;">
+                      <div style="font-size:0.7rem;font-weight:700;">audio_track.m4a</div>
+                      <div style="font-size:0.62rem;color:var(--cyan);">audio/mp4 • Tap to boost (16 threads)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: SETTINGS -->
+              <div class="phone-tab-view" id="ptab-settings">
+                <div class="app-header">
+                  <div class="app-brand">Crystal Settings</div>
+                </div>
+                <div class="mini-glass active-glow">
+                  <div class="setting-row">
+                    <span>Default Threads</span>
+                    <strong style="color:var(--cyan);">16x</strong>
+                  </div>
+                  <div style="height:5px;border-radius:3px;background:linear-gradient(90deg,var(--violet),var(--cyan));margin:4px 0 8px;"></div>
+                  <div class="setting-row">
+                    <span>Save Folder</span>
+                    <span style="color:var(--muted);">Downloads/Velocity</span>
+                  </div>
+                </div>
+                <div class="mini-glass">
+                  <div class="setting-row"><span>Wi-Fi Only Default</span><span class="toggle-pill"></span></div>
+                  <div class="setting-row"><span>Auto-Catch Downloads</span><span class="toggle-pill"></span></div>
+                  <div class="setting-row"><span>Ad &amp; Popup Blocker</span><span class="toggle-pill"></span></div>
+                  <div class="setting-row"><span>Force Dark Web Pages</span><span class="toggle-pill"></span></div>
+                </div>
+                <div class="mini-glass" style="font-size:0.68rem;color:var(--muted);">
+                  <strong style="color:var(--text);">Share from Chrome:</strong> Tap Share → Velocity on any Chrome link to accelerate immediately.
+                </div>
+              </div>
+
+              <div class="phone-nav">
+                <button class="pnav-btn active" data-ptab="downloads">⬇ Downloads</button>
+                <button class="pnav-btn" data-ptab="browser">🌐 Browser</button>
+                <button class="pnav-btn" data-ptab="settings">⚙ Settings</button>
+              </div>
             </div>
-            <div class="demo-pill" id="demoThreads">16 THREADS</div>
           </div>
-
-          <svg class="sparkline-box" viewBox="0 0 360 76" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.0"/>
-              </linearGradient>
-              <linearGradient id="sparkStroke" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#8B5CF6"/>
-                <stop offset="70%" stop-color="#00F0FF"/>
-                <stop offset="100%" stop-color="#FFFFFF"/>
-              </linearGradient>
-            </defs>
-            <path id="sparkArea" d="" fill="url(#sparkFill)" />
-            <path id="sparkLine" d="" fill="none" stroke="url(#sparkStroke)" stroke-width="3" stroke-linecap="round" />
-          </svg>
-
-          <div class="compare-label">
-            <span>Throttled Single Stream (1 Connection)</span>
-            <span id="singlePct">24%</span>
-          </div>
-          <div class="single-bar-track">
-            <div class="single-bar-fill" id="singleFill"></div>
-          </div>
-
-          <div class="compare-label">
-            <span>Velocity Multi-Thread Splitter (16 Chunks)</span>
-            <span id="velPct" style="color: var(--cyan); font-weight: 700;">100%</span>
-          </div>
-          <div class="chunk-grid" id="chunkGrid"></div>
-
-          <button class="demo-btn" id="replayDemo">↻ Replay Preview</button>
         </div>
       </section>
 
@@ -836,86 +1168,39 @@
   </div>
 
   <script>
-    const chunkGrid = document.getElementById("chunkGrid");
-    const singleFill = document.getElementById("singleFill");
-    const singlePct = document.getElementById("singlePct");
-    const velPct = document.getElementById("velPct");
-    const demoSpeed = document.getElementById("demoSpeed");
-    const sparkLine = document.getElementById("sparkLine");
-    const sparkArea = document.getElementById("sparkArea");
-    const replayBtn = document.getElementById("replayDemo");
-
-    const fills = [];
+    // Interactive Hero Android Phone Mockup
+    const phoneChunks = document.getElementById("phoneChunks");
+    const phoneChunksDone = document.getElementById("phoneChunksDone");
     for (let i = 0; i < 16; i++) {
-      const cell = document.createElement("div");
-      cell.className = "chunk-cell";
-      const fill = document.createElement("div");
-      fill.className = "chunk-fill";
-      cell.appendChild(fill);
-      chunkGrid.appendChild(cell);
-      fills.push(fill);
+      const seg = document.createElement("div");
+      seg.className = "mini-seg";
+      const bar = document.createElement("i");
+      bar.style.width = (55 + ((i * 19) % 45)) + "%";
+      seg.appendChild(bar);
+      phoneChunks.appendChild(seg);
+
+      const segDone = document.createElement("div");
+      segDone.className = "mini-seg done";
+      segDone.appendChild(document.createElement("i"));
+      phoneChunksDone.appendChild(segDone);
     }
 
-    let timer = null;
-    function runSimulation() {
-      if (timer) clearInterval(timer);
-      const chunkProg = new Array(16).fill(0);
-      let single = 0;
-      const samples = new Array(28).fill(4);
-
-      fills.forEach(f => {
-        f.style.width = "0%";
-        f.classList.remove("done");
+    document.querySelectorAll(".pnav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pnav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".phone-tab-view").forEach(v => v.classList.remove("active"));
+        document.getElementById("ptab-" + btn.dataset.ptab).classList.add("active");
       });
+    });
 
-      timer = setInterval(() => {
-        let sum = 0;
-        let allDone = true;
-        for (let i = 0; i < 16; i++) {
-          if (chunkProg[i] < 100) {
-            allDone = false;
-            chunkProg[i] = Math.min(100, chunkProg[i] + 3.5 + Math.random() * 6.5);
-            fills[i].style.width = chunkProg[i] + "%";
-            if (chunkProg[i] >= 100) fills[i].classList.add("done");
-          }
-          sum += chunkProg[i];
-        }
-
-        const avg = Math.round(sum / 16);
-        velPct.textContent = avg + "%";
-
-        single = Math.min(100, single + 1.4);
-        const sRounded = Math.round(single);
-        singleFill.style.width = sRounded + "%";
-        singlePct.textContent = sRounded + "%";
-
-        const speed = allDone ? 0 : (11.5 + Math.random() * 5.2);
-        demoSpeed.textContent = allDone ? "Complete • 15.6 MB/s peak" : speed.toFixed(1) + " MB/s";
-        samples.shift();
-        samples.push(allDone ? 3 : speed);
-
-        const w = 360, h = 76;
-        const step = w / (samples.length - 1);
-        const pts = samples.map((v, idx) => ({
-          x: idx * step,
-          y: h - (Math.min(v, 22) / 22) * (h * 0.85) - 4
-        }));
-        let d = `M ${pts[0].x} ${pts[0].y}`;
-        for (let i = 0; i < pts.length - 1; i++) {
-          const midX = (pts[i].x + pts[i + 1].x) / 2;
-          d += ` C ${midX} ${pts[i].y}, ${midX} ${pts[i + 1].y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
-        }
-        sparkLine.setAttribute("d", d);
-        sparkArea.setAttribute("d", `${d} L ${w} ${h} L 0 ${h} Z`);
-
-        if (allDone && single >= 28) {
-          clearInterval(timer);
-        }
-      }, 90);
-    }
-
-    replayBtn.addEventListener("click", runSimulation);
-    runSimulation();
+    const snifferDrawer = document.getElementById("snifferDrawer");
+    document.getElementById("openSnifferBtn").addEventListener("click", () => {
+      snifferDrawer.classList.toggle("open");
+    });
+    document.getElementById("closeSnifferBtn").addEventListener("click", () => {
+      snifferDrawer.classList.remove("open");
+    });
 
     // Live Before vs After Interactive Race
     const raceChunksEl = document.getElementById("raceChunks");
