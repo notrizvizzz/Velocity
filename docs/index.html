@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velocity — Glowing Crystal 16-Thread Downloader & Browser</title>
+  <meta name="description" content="Velocity is an open-source Android download accelerator with up to 16 parallel HTTP Range connections, a tabbed Google browser, media sniffer, and a glowing crystal UI." />
+  <style>
+    :root {
+      --abyss-top: #040711;
+      --abyss-bottom: #0a1022;
+      --glass: rgba(14, 22, 42, 0.72);
+      --glass-strong: rgba(20, 31, 58, 0.86);
+      --cyan: #00f0ff;
+      --ice: #38bdf8;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --text: #f0f7ff;
+      --muted: #94a8c7;
+      --dim: #647899;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--abyss-top) 0%, var(--abyss-bottom) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Ambient crystal aurora orbs */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.24;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-cyan {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, var(--cyan), transparent 70%);
+      top: -120px;
+      left: -80px;
+    }
+
+    .orb-violet {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, var(--violet), transparent 70%);
+      bottom: -140px;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 35px) scale(1.08); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Crystal Glass Card */
+    .crystal-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(20, 31, 58, 0.82), rgba(11, 18, 36, 0.78));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 22px;
+      border: 1px solid rgba(0, 240, 255, 0.26);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .crystal-card.glow-active {
+      border-color: rgba(0, 240, 255, 0.55);
+      box-shadow:
+        0 0 38px rgba(0, 240, 255, 0.15),
+        0 18px 45px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    /* Top Nav */
+    header {
+      padding: 20px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-radius: 999px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+    }
+
+    .brand-gem {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.24), rgba(139, 92, 246, 0.28));
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 36px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.11);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 50%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      color: var(--abyss-top);
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-decoration: none;
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.55);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 240, 255, 0.12);
+      border-color: var(--cyan);
+    }
+
+    .meta-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--dim);
+    }
+
+    /* Live Crystal Demo Widget */
+    .demo-panel {
+      padding: 22px;
+    }
+
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .demo-title {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .demo-speed {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .demo-pill {
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+    }
+
+    .sparkline-box {
+      width: 100%;
+      height: 78px;
+      margin: 10px 0 18px;
+    }
+
+    .compare-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .single-bar-track {
+      height: 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .single-bar-fill {
+      height: 100%;
+      width: 18%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #64748b, #94a3b8);
+      transition: width 0.25s linear;
+    }
+
+    .chunk-grid {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .chunk-cell {
+      height: 12px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .chunk-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      transition: width 0.18s ease-out;
+    }
+
+    .chunk-fill.done {
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+    }
+
+    .demo-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .demo-btn:hover {
+      background: rgba(0, 240, 255, 0.22);
+    }
+
+    /* Features */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 28px;
+      font-size: 0.96rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 22px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 240, 255, 0.55);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Install Steps */
+    .steps-card {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--abyss-top);
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .step h4 {
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer {
+      padding: 28px 0 46px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 24px;
+      }
+      .grid-3, .steps-card {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <nav class="crystal-card nav">
+        <a class="brand" href="#">
+          <span class="brand-gem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M4 5L12 20L20 5H15.5L12 12L8.5 5H4Z" fill="url(#vGrad)" />
+              <defs>
+                <linearGradient id="vGrad" x1="4" y1="5" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#00F0FF"/>
+                  <stop offset="1" stop-color="#8B5CF6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          VELOCITY
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#install">Install</a>
+          <a href="https://github.com/notrizvizzz/Velocity" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/notrizvizzz/Velocity/releases/latest" target="_blank" rel="noopener">Releases</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="pill-badge">⚡ Open-Source Android • MIT Licensed</div>
+          <h1>Download at <span class="gradient-text">Crystal Velocity</span></h1>
+          <p class="hero-sub">
+            Regular mobile browsers crawl on a single connection. Velocity splits files into up to <strong>16 parallel HTTP Range streams</strong>, includes a tabbed <strong>Google browser</strong> with a live <strong>media sniffer</strong>, and lets you <strong>Share from Chrome</strong> in one tap.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://github.com/notrizvizzz/Velocity/releases/download/Velocity-v1.0.0.apk/Velocity-v1.0.0.apk">
+              ⬇ Download APK (v1.0.0)
+            </a>
+            <a class="btn-secondary" href="https://github.com/notrizvizzz/Velocity" target="_blank" rel="noopener">
+              ★ View on GitHub
+            </a>
+          </div>
+          <p class="meta-note">Android 8.0+ (API 26+) • 21.6 MB • Built transparently via GitHub Actions</p>
+        </div>
+
+        <div class="crystal-card glow-active demo-panel">
+          <div class="demo-header">
+            <div>
+              <div class="demo-title">Live Crystal Engine Preview</div>
+              <div class="demo-speed" id="demoSpeed">42.8 MB/s</div>
+            </div>
+            <div class="demo-pill" id="demoThreads">16 THREADS</div>
+          </div>
+
+          <svg class="sparkline-box" viewBox="0 0 360 76" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.0"/>
+              </linearGradient>
+              <linearGradient id="sparkStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8B5CF6"/>
+                <stop offset="70%" stop-color="#00F0FF"/>
+                <stop offset="100%" stop-color="#FFFFFF"/>
+              </linearGradient>
+            </defs>
+            <path id="sparkArea" d="" fill="url(#sparkFill)" />
+            <path id="sparkLine" d="" fill="none" stroke="url(#sparkStroke)" stroke-width="3" stroke-linecap="round" />
+          </svg>
+
+          <div class="compare-label">
+            <span>Standard Single-Connection Browser</span>
+            <span id="singlePct">18%</span>
+          </div>
+          <div class="single-bar-track">
+            <div class="single-bar-fill" id="singleFill"></div>
+          </div>
+
+          <div class="compare-label">
+            <span>Velocity 16-Part Crystal Splitter</span>
+            <span id="velPct" style="color: var(--cyan); font-weight: 700;">100%</span>
+          </div>
+          <div class="chunk-grid" id="chunkGrid"></div>
+
+          <button class="demo-btn" id="replayDemo">↻ Replay 16x Speed Simulation</button>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2 class="section-title">Built for Speed & Smoothness</h2>
+        <p class="section-sub">Inspired by IDM and 1DM, reimagined in Kotlin + Jetpack Compose with a glowing crystal aesthetic.</p>
+
+        <div class="grid-3">
+          <div class="crystal-card feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>16-Thread Range Engine</h3>
+            <p>Splits files into up to 16 concurrent byte-range connections with positional FileChannel writes and automatic single-stream fallback.</p>
+          </div>
+          <div class="crystal-card feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>Tabbed Google Browser</h3>
+            <p>Full Google search omnibox, persistent multi-tab WebViews, Incognito tabs, Desktop site mode, Bookmarks, History, and Ad Blocker.</p>
+          </div>
+          <div class="crystal-card feature-card">
+            <div class="feature-icon">🎬</div>
+            <h3>Media & Video Sniffer</h3>
+            <p>Detects playable MP4, MKV, WebM, MP3, and M3U8 streams on pages with a pulsing badge and forwards cookies/headers automatically.</p>
+          </div>
+          <div class="crystal-card feature-card">
+            <div class="feature-icon">🔗</div>
+            <h3>Share from Chrome</h3>
+            <p>Tap <strong>Share → Velocity</strong> inside Chrome or any browser to launch multi-thread downloading on any link immediately.</p>
+          </div>
+          <div class="crystal-card feature-card">
+            <div class="feature-icon">⏰</div>
+            <h3>Scheduler & Wi-Fi Only</h3>
+            <p>Queue downloads for later (+10m, +30m, +1h, +3h, 2:00 AM) with WorkManager and optional unmetered Wi-Fi constraints.</p>
+          </div>
+          <div class="crystal-card feature-card">
+            <div class="feature-icon">📂</div>
+            <h3>Pause, Resume & Categories</h3>
+            <p>Room-persisted chunk offsets survive restarts, with Video, Audio, Docs, APKs, Archives, and Images filters plus custom folder picking.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="install">
+        <h2 class="section-title">Install in 30 Seconds</h2>
+        <p class="section-sub">100% free, open-source, and zero-ad APK directly from GitHub Releases.</p>
+
+        <div class="crystal-card steps-card">
+          <div class="step">
+            <span class="step-num">STEP 1</span>
+            <h4>Download the APK</h4>
+            <p>Tap the Download button above to get <code>Velocity-v1.0.0.apk</code> straight from GitHub Releases.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">STEP 2</span>
+            <h4>Allow & Install</h4>
+            <p>Open the APK from your notifications or Files app and enable <em>Install unknown apps</em> if Android asks.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">STEP 3</span>
+            <h4>Boost Downloads</h4>
+            <p>Search with Google inside Velocity or tap <strong>Share → Velocity</strong> in Chrome to download up to 16x parallel.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built by <a href="https://github.com/notrizvizzz" target="_blank" rel="noopener">@notrizvizzz</a> •
+        <a href="https://github.com/notrizvizzz/Velocity" target="_blank" rel="noopener">Source Code</a> •
+        <a href="https://github.com/notrizvizzz/Velocity/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const chunkGrid = document.getElementById("chunkGrid");
+    const singleFill = document.getElementById("singleFill");
+    const singlePct = document.getElementById("singlePct");
+    const velPct = document.getElementById("velPct");
+    const demoSpeed = document.getElementById("demoSpeed");
+    const sparkLine = document.getElementById("sparkLine");
+    const sparkArea = document.getElementById("sparkArea");
+    const replayBtn = document.getElementById("replayDemo");
+
+    const fills = [];
+    for (let i = 0; i < 16; i++) {
+      const cell = document.createElement("div");
+      cell.className = "chunk-cell";
+      const fill = document.createElement("div");
+      fill.className = "chunk-fill";
+      cell.appendChild(fill);
+      chunkGrid.appendChild(cell);
+      fills.push(fill);
+    }
+
+    let timer = null;
+    function runSimulation() {
+      if (timer) clearInterval(timer);
+      const chunkProg = new Array(16).fill(0);
+      let single = 0;
+      const samples = new Array(28).fill(4);
+
+      fills.forEach(f => {
+        f.style.width = "0%";
+        f.classList.remove("done");
+      });
+
+      timer = setInterval(() => {
+        let sum = 0;
+        let allDone = true;
+        for (let i = 0; i < 16; i++) {
+          if (chunkProg[i] < 100) {
+            allDone = false;
+            chunkProg[i] = Math.min(100, chunkProg[i] + 3.5 + Math.random() * 6.5);
+            fills[i].style.width = chunkProg[i] + "%";
+            if (chunkProg[i] >= 100) fills[i].classList.add("done");
+          }
+          sum += chunkProg[i];
+        }
+
+        const avg = Math.round(sum / 16);
+        velPct.textContent = avg + "%";
+
+        single = Math.min(100, single + 1.1);
+        const sRounded = Math.round(single);
+        singleFill.style.width = sRounded + "%";
+        singlePct.textContent = sRounded + "%";
+
+        const speed = allDone ? 0 : (28 + Math.random() * 19);
+        demoSpeed.textContent = allDone ? "Complete • 42.8 MB/s peak" : speed.toFixed(1) + " MB/s";
+        samples.shift();
+        samples.push(allDone ? 6 : speed);
+
+        const w = 360, h = 76;
+        const step = w / (samples.length - 1);
+        const pts = samples.map((v, idx) => ({
+          x: idx * step,
+          y: h - (Math.min(v, 52) / 52) * (h * 0.85) - 4
+        }));
+        let d = `M ${pts[0].x} ${pts[0].y}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const midX = (pts[i].x + pts[i + 1].x) / 2;
+          d += ` C ${midX} ${pts[i].y}, ${midX} ${pts[i + 1].y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
+        }
+        sparkLine.setAttribute("d", d);
+        sparkArea.setAttribute("d", `${d} L ${w} ${h} L 0 ${h} Z`);
+
+        if (allDone && single >= 25) {
+          clearInterval(timer);
+        }
+      }, 90);
+    }
+
+    replayBtn.addEventListener("click", runSimulation);
+    runSimulation();
+  </script>
+</body>
+</html>
