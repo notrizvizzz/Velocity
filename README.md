@@ -1,6 +1,7 @@
 # ⚡ Velocity — Glowing Crystal Downloader & Browser
 
 [![Download APK](https://img.shields.io/badge/Download-Velocity%20v1.0.0%20APK-00F0FF?style=for-the-badge&logo=android&logoColor=050811)](https://github.com/notrizvizzz/Velocity/releases/download/Velocity-v1.0.0.apk/Velocity-v1.0.0.apk)
+[![Website](https://img.shields.io/badge/Website-Velocity%20Page-38BDF8?style=for-the-badge)](https://notrizvizzz.github.io/Velocity/)
 [![Latest Release](https://img.shields.io/github/v/release/notrizvizzz/Velocity?style=for-the-badge&color=8B5CF6)](https://github.com/notrizvizzz/Velocity/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 
