@@ -451,6 +451,92 @@
       font-size: 0.88rem;
     }
 
+    /* Before vs After Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .compare-card {
+      padding: 26px;
+    }
+
+    .compare-before {
+      border-color: rgba(244, 63, 94, 0.32);
+      background: linear-gradient(180deg, rgba(28, 16, 28, 0.72), rgba(11, 16, 30, 0.82));
+    }
+
+    .compare-after {
+      border-color: rgba(0, 240, 255, 0.6);
+      box-shadow:
+        0 0 42px rgba(0, 240, 255, 0.16),
+        0 18px 45px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .compare-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+    }
+
+    .tag-before {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+    }
+
+    .tag-after {
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.48);
+    }
+
+    .compare-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .compare-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .compare-list li strong {
+      color: var(--text);
+    }
+
+    .icon-bad {
+      color: #fb7185;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .icon-good {
+      color: var(--emerald);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .compare-cta {
+      text-align: center;
+    }
+
     footer {
       padding: 28px 0 46px;
       text-align: center;
@@ -468,7 +554,7 @@
         grid-template-columns: 1fr;
         padding-top: 24px;
       }
-      .grid-3, .steps-card {
+      .grid-3, .steps-card, .compare-grid {
         grid-template-columns: 1fr;
       }
       .nav-links {
@@ -501,6 +587,7 @@
           VELOCITY
         </a>
         <div class="nav-links">
+          <a href="#compare">Before &amp; After</a>
           <a href="#features">Features</a>
           <a href="#install">Install</a>
           <a href="https://github.com/notrizvizzz/Velocity" target="_blank" rel="noopener">GitHub</a>
@@ -568,6 +655,43 @@
           <div class="chunk-grid" id="chunkGrid"></div>
 
           <button class="demo-btn" id="replayDemo">↻ Replay 16x Speed Simulation</button>
+        </div>
+      </section>
+
+      <section id="compare">
+        <h2 class="section-title">Before vs. After <span class="gradient-text">Velocity</span></h2>
+        <p class="section-sub">See why users switch from stock mobile browsers to a true 16-thread crystal download engine.</p>
+
+        <div class="compare-grid">
+          <div class="crystal-card compare-card compare-before">
+            <span class="compare-tag tag-before">BEFORE • STOCK BROWSER</span>
+            <h3>Single-Connection Crawl</h3>
+            <ul class="compare-list">
+              <li><span class="icon-bad">✕</span><span><strong>1 connection at a time</strong> — leaves most of your Wi-Fi or 5G bandwidth unused.</span></li>
+              <li><span class="icon-bad">✕</span><span><strong>Fragile downloads</strong> — switching networks or pausing often breaks the file and restarts from 0%.</span></li>
+              <li><span class="icon-bad">✕</span><span><strong>No media detection</strong> — embedded MP4/MKV/audio streams stay hidden on pages.</span></li>
+              <li><span class="icon-bad">✕</span><span><strong>Zero visibility</strong> — basic progress bar with no live speed graph, chunk view, or scheduler.</span></li>
+              <li><span class="icon-bad">✕</span><span><strong>Cluttered folders</strong> — mixed downloads with no category filters or thread controls.</span></li>
+            </ul>
+          </div>
+
+          <div class="crystal-card compare-card compare-after glow-active">
+            <span class="compare-tag tag-after">AFTER • VELOCITY 16X</span>
+            <h3>Glowing Crystal Acceleration</h3>
+            <ul class="compare-list">
+              <li><span class="icon-good">✓</span><span><strong>Up to 16 parallel byte-range streams</strong> — saturates your connection for dramatically faster downloads.</span></li>
+              <li><span class="icon-good">✓</span><span><strong>Pause, resume &amp; auto-retry</strong> — exact chunk offsets saved locally so you never lose progress.</span></li>
+              <li><span class="icon-good">✓</span><span><strong>Built-in Media Sniffer + Google Browser</strong> — catches videos &amp; audio on pages in 1 tap.</span></li>
+              <li><span class="icon-good">✓</span><span><strong>Live Sparkline &amp; 16-Part Inspector</strong> — watch every thread fill in real time plus WorkManager scheduling.</span></li>
+              <li><span class="icon-good">✓</span><span><strong>Share straight from Chrome</strong> — tap Share → Velocity on any Chrome link whenever you want.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="compare-cta">
+          <a class="btn-primary" href="https://github.com/notrizvizzz/Velocity/releases/download/Velocity-v1.0.0.apk/Velocity-v1.0.0.apk">
+            ⚡ Upgrade Now — Download Velocity APK (v1.0.0)
+          </a>
         </div>
       </section>
 
