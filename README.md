@@ -18,3 +18,6 @@
 1. Push this `Velocity` folder as a GitHub repository.
 2. Open the **Actions** tab on GitHub (it runs automatically on push to `main`/`master`, or tap **Run workflow**).
 3. Download the **`Velocity-Debug-APK`** artifact (`app-debug.apk`) and install it on your Android device.
+
+## License
+Licensed under the [MIT License](LICENSE).
